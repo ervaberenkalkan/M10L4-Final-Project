@@ -1,5 +1,6 @@
 # M10L4-Final-Project
 Bu proje iklim değişikliği sorununa çözüm bulmayı amaçlayan bir web sitesidir.
+
 🌍 CLIMATE GUARD
 İklim değişikliğiyle mücadeleye sen de katıl! 🌱
 CLIMATE GUARD, iklim değişikliği hakkında bilgi edinmeyi, çevre bilincini geliştirmeyi ve eğlenerek öğrenmeyi amaçlayan interaktif bir web projesidir.
