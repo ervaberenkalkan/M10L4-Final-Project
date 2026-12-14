@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <title>CLIMATE GUARD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🌍 CLIMATE GUARD</h1>
+    <h3>🪙 {{ coins }} EcoCoin</h3>
+</header>
+
+<nav>
+    <a href="/">Ana Sayfa</a>
+    <a href="/quiz">Bilgi Yarışması</a>
+    <a href="#forest">Sanal Ormanım</a>
+    <a href="#shop">Ödül Mağazası</a>
+</nav>
+
+<main>
+    {% if message %}
+        <h3>{{ message }}</h3>
+    {% endif %}
+
+    <div class="hero">
+        <h1>Gezegenini Koru! 🌱</h1>
+        <p>Bilgini test et, EcoCoin kazan ve ormanını büyüt!</p>
+        <a class="button" href="/quiz">Yarışmaya Başla</a>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h2>🪙 EcoCoin</h2>
+            <h1>{{ coins }}</h1>
+        </div>
+
+        <div class="card">
+            <h2>🌳 Ağaçlarım</h2>
+            <h1>{{ trees }}</h1>
+        </div>
+    </div>
+
+    <div class="card" id="forest">
+        <h2>🌳 Sanal Ormanım</h2>
+        {% for i in range(trees) %}
+            🌳
+        {% endfor %}
+
+        <form action="/tree" method="post">
+            <button type="submit">Ağaç Dik - 30 Coin</button>
+        </form>
+    </div>
+
+    <div class="card" id="shop">
+        <h2>🛍️ Ödül Mağazası</h2>
+
+        {% for reward in rewards %}
+            <div class="reward">
+                <h3>{{ reward[1] }} {{ reward[0] }}</h3>
+                <p>{{ reward[2] }} EcoCoin</p>
+
+                {% if loop.index0 in owned %}
+                    <button disabled>Satın Alındı</button>
+                {% else %}
+                    <form action="/buy/{{ loop.index0 }}" method="post">
+                        <button type="submit">Satın Al</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>🌍 İklim Değişikliği</h2>
+        <p>İklim değişikliği, Dünya'nın ikliminde uzun süreli değişimlerdir.</p>
+        <p>Fosil yakıt kullanımı ve ormansızlaşma önemli etkenlerdir.</p>
+        <p>Enerji tasarrufu ve doğayı korumak için adımlar atabiliriz.</p>
+    </div>
+</main>
+
+<footer>🌱 CLIMATE GUARD - Gelecek için bugünden harekete geç!</footer>
+
+</body>
+</html>

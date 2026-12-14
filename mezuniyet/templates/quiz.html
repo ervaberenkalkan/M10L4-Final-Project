@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <title>İklim Yarışması</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🧠 CLIMATE QUIZ</h1>
+    <h3>🪙 {{ coins }} EcoCoin</h3>
+</header>
+
+<main>
+    <div class="card">
+        {% if message %}
+            <h3>{{ message }}</h3>
+        {% endif %}
+
+        <h2>{{ questions[number][0] }}</h2>
+
+        <form method="post">
+            <input type="hidden" name="number" value="{{ number }}">
+
+            {% for answer in questions[number][1] %}
+                <p>
+                    <label>
+                        <input type="radio" name="answer" value="{{ loop.index0 }}" required>
+                        {{ answer }}
+                    </label>
+                </p>
+            {% endfor %}
+
+            <button type="submit">Cevapla</button>
+        </form>
+
+        <a href="/">Ana Sayfaya Dön</a>
+    </div>
+</main>
+
+</body>
+</html>

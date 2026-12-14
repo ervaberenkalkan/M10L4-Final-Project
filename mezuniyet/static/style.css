@@ -1,0 +1,89 @@
+
+body {
+    margin: 0;
+    background: #f0f8f0;
+    color: #17452e;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #18794e;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+nav {
+    background: white;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: #18794e;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+main {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.hero {
+    background: #dff4e4;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px #00000010;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.reward {
+    background: #e9f7ee;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+button, .button {
+    background: #18794e;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover, .button:hover {
+    background: #10583b;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
